@@ -1,0 +1,214 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Biblioteca Central Universitaria</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="app">
+
+    <aside class="sidebar">
+      <div class="logo">
+        <span>📚</span>
+        <h2>Biblioteca Central</h2>
+      </div>
+
+      <p class="menu-title">MENÚ PRINCIPAL</p>
+
+      <nav>
+        <button class="nav-link active" data-section="inicio">
+          🏠 Inicio
+        </button>
+
+        <button class="nav-link" data-section="libros">
+          📚 Libros
+        </button>
+
+        <button class="nav-link" data-section="usuarios">
+          👥 Usuarios
+        </button>
+
+        <button class="nav-link" data-section="prestamos">
+          📋 Préstamos
+        </button>
+
+        <button class="nav-link" data-section="oracle">
+          🗄️ Oracle - PL/SQL
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <p>Sistema de Gestión Bibliotecaria</p>
+        <small>Examen Final · BDY1103</small>
+      </div>
+    </aside>
+
+    <main class="main-content">
+
+      <header class="topbar">
+        <div>
+          <h1>Panel de administración</h1>
+          <p>Gestiona tu biblioteca de manera sencilla.</p>
+        </div>
+        <div class="avatar">BC</div>
+      </header>
+
+      <!-- INICIO -->
+
+      <section id="inicio" class="section active">
+        <div class="welcome">
+          <h2>Bienvenido a Biblioteca Central 📚</h2>
+          <p>Sistema de gestión bibliotecaria con MongoDB y Oracle Cloud.</p>
+        </div>
+
+        <div class="stats">
+          <div class="stat-card">
+            <span>📚 Total de libros</span>
+            <h2 id="totalLibros">—</h2>
+          </div>
+
+          <div class="stat-card">
+            <span>✅ Libros disponibles</span>
+            <h2 id="librosDisponibles">—</h2>
+          </div>
+
+          <div class="stat-card">
+            <span>👥 Usuarios registrados</span>
+            <h2 id="totalUsuarios">—</h2>
+          </div>
+
+          <div class="stat-card">
+            <span>📋 Préstamos activos</span>
+            <h2 id="prestamosActivos">—</h2>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3>Gestión bibliotecaria</h3>
+          <p>Selecciona una opción del menú para comenzar.</p>
+          <p>Las estadísticas del inicio corresponden a MongoDB.</p>
+          <p>Utiliza la sección Oracle - PL/SQL para consultar y registrar préstamos en Oracle Cloud.</p>
+        </div>
+      </section>
+
+      <!-- LIBROS MONGODB -->
+
+      <section id="libros" class="section">
+        <div class="section-heading">
+          <h2>Gestión de libros - MongoDB</h2>
+
+          <button class="btn-primary" id="nuevoLibro">
+            + Agregar libro
+          </button>
+        </div>
+
+        <div class="panel">
+          <input
+            type="search"
+            id="buscarLibro"
+            placeholder="Buscar libro por título o autor..."
+          >
+
+          <div id="listaLibros" class="items-grid"></div>
+        </div>
+      </section>
+
+      <!-- USUARIOS MONGODB -->
+
+      <section id="usuarios" class="section">
+        <div class="section-heading">
+          <h2>Gestión de usuarios - MongoDB</h2>
+
+          <button class="btn-primary" id="nuevoUsuario">
+            + Agregar usuario
+          </button>
+        </div>
+
+        <div class="panel">
+          <div id="listaUsuarios" class="items-grid"></div>
+        </div>
+      </section>
+
+      <!-- PRESTAMOS MONGODB -->
+
+      <section id="prestamos" class="section">
+        <div class="section-heading">
+          <h2>Gestión de préstamos - MongoDB</h2>
+
+          <button class="btn-primary" id="nuevoPrestamo">
+            + Nuevo préstamo
+          </button>
+        </div>
+
+        <div class="panel">
+          <div id="listaPrestamos" class="items-grid"></div>
+        </div>
+      </section>
+
+      <!-- MICROSERVICIO ORACLE -->
+
+      <section id="oracle" class="section">
+
+        <div class="welcome">
+          <h2>Gestión Oracle - PL/SQL 🗄️</h2>
+          <p>Microservicio Oracle Cloud mediante Wallet.</p>
+        </div>
+
+        <div class="section-heading">
+          <h2>Base de datos Oracle</h2>
+
+          <button class="btn-primary" id="nuevoPrestamoOracle">
+            + Registrar préstamo
+          </button>
+        </div>
+
+        <div class="panel">
+          <h3>👥 Usuarios Oracle</h3>
+          <p>Usuarios registrados en la base de datos relacional.</p>
+
+          <div id="usuariosOracle" class="items-grid"></div>
+        </div>
+
+        <div class="panel oracle-panel">
+          <h3>📚 Libros Oracle</h3>
+          <p>Consulta de libros y disponibilidad.</p>
+
+          <div id="librosOracle" class="items-grid"></div>
+        </div>
+
+        <div class="panel oracle-panel">
+          <h3>📋 Préstamos y multas Oracle</h3>
+          <p>Registro de préstamos y cálculo de multas mediante PL/SQL.</p>
+
+          <div id="prestamosOracle" class="items-grid"></div>
+        </div>
+
+      </section>
+
+    </main>
+  </div>
+
+  <!-- VENTANA DE FORMULARIOS -->
+
+  <div id="modal" class="modal" hidden>
+    <div class="modal-content">
+
+      <button id="cerrarModal" class="close-btn" aria-label="Cerrar">
+        ×
+      </button>
+
+      <h2 id="modalTitulo">Formulario</h2>
+
+      <div id="modalBody"></div>
+
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
